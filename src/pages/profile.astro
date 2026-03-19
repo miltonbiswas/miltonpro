@@ -1,0 +1,269 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+
+const phone = "+916377603244";
+const email = "miltonbiswasphotography@hotmail.com";
+const name = "Milton Biswas";
+const wa = "916377603244";
+
+const stats = [
+  { label: "Engineering Excellence", value: "40+" },
+  { label: "Operational Growth", value: "120%" },
+  { label: "Strategic Automation", value: "35%" },
+  { label: "Client Equity", value: "98%" }
+];
+
+const experience = [
+  { 
+    year: "2025", 
+    role: "Founder & Chief Pharmacist", 
+    entity: "Shree Ram Medical®",
+    impact: "Architecting a hybrid healthcare ecosystem fusing wholesale pharmaceutical intelligence with proprietary CRM automation."
+  },
+  { 
+    year: "2024", 
+    role: "Lead, Digital Transformation", 
+    entity: "India Dream Vacation",
+    impact: "Engineered high-velocity booking systems, reducing latency and increasing customer retention by 25%."
+  },
+  { 
+    year: "2016", 
+    role: "Senior Full-Stack Strategist", 
+    entity: "Independent / Freelance",
+    impact: "Designed and deployed 40+ high-traffic digital platforms, including institutional LMS infrastructures."
+  }
+];
+
+const technicalNexus = ["React Architecture", "Django Logic", "Laravel Systems", "Firebase Cloud", "Predictive AI", "SEO Theory"];
+
+const skillSet = ["Python", "Django", "CodeIgniter", "Laravel", "WordPress", "PHP", "HTML5", "CSS3", "Bootstrap", "JavaScript", "React", "Vue.js", "Tailwind CSS", "UI/UX Design", "MongoDB", "MySQL", "PostgreSQL", "Firebase", "AWS", "Web Scraping"];
+const strengths = [
+  { title: "Creative Problem Solving", desc: "Analytical approach to troubleshooting and resolving technical issues efficiently." },
+  { title: "DevOps & System Admin", desc: "Skilled in system management, configuration, and high-performance hosting." },
+  { title: "Self-Learner & Adaptable", desc: "Continuously exploring new technologies to stay ahead in web development." }
+];
+const certs = [
+  { name: "Google Analytics for Beginners", issuer: "Google Analytics Academy", date: "June 2023" },
+  { name: "Javascript Algorithms & Data Structures", issuer: "freeCodeCamp", date: "Nov 2024" },
+  { name: "SQL Certificate", issuer: "HackerRank", date: "Mar 2025" }
+];
+const projects = [
+  { name: "India Dream Vacation Website", tech: "WordPress", desc: "Custom themes and plugins with a seamless booking system optimized for SEO." },
+  { name: "Quick Resume Builder", tech: "HTML/CSS/JS", desc: "Web-based tool for creating professional resumes dynamically." },
+  { name: "Spotify Clone", tech: "JavaScript/UI", desc: "Music player project replicating core functionalities and interface." }
+];
+---
+
+<Layout title="MILTON BISWAS">
+  <main class="bg-[#0a0a0a] text-[#e5e5e5] min-h-screen selection:bg-emerald-500 selection:text-black scroll-smooth" style="scroll-behavior: smooth;">
+  
+    <div id="top"></div>
+
+    <header class="fixed top-6 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl z-[150] px-6 py-4 flex justify-between items-center bg-white/5 backdrop-blur-xl border border-white/10 rounded-full mix-blend-difference shadow-2xl">
+      <a href="/" class="group">
+        <p class="font-black text-xl md:text-2xl tracking-tighter uppercase leading-none italic group-hover:text-emerald-500 transition-colors">
+          M.Biswas<span class="text-emerald-500 group-hover:text-white">.</span>
+        </p>
+      </a>
+
+      <nav class="hidden md:flex gap-10 items-center font-bold text-[10px] tracking-[0.3em] uppercase opacity-60">
+         <a href="/" class="hover:opacity-100 hover:text-emerald-500 transition">Main Homepage</a>
+         <a href="#nexus" class="hover:opacity-100 hover:text-emerald-500 transition">Nexus</a>
+         <a href="#projects" class="hover:opacity-100 hover:text-emerald-500 transition">Projects</a>
+         <a href="#skills" class="hover:opacity-100 hover:text-emerald-500 transition">Skills</a>
+      </nav>
+
+      <div class="flex items-center gap-6">
+        <a href="/" class="hidden sm:block border border-white/20 px-5 py-2 rounded-full font-bold text-[9px] tracking-widest uppercase hover:bg-white hover:text-black transition-all">
+           Return Home
+        </a>
+        <button id="menuOpenTrigger" class="w-10 h-10 flex flex-col justify-center items-end gap-1.5 group cursor-pointer z-[160]">
+            <span class="w-8 h-[2px] bg-white group-hover:w-5 transition-all"></span>
+            <span class="w-5 h-[2px] bg-emerald-500"></span>
+            <span class="w-8 h-[2px] bg-white group-hover:w-5 transition-all"></span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mobileSideMenu" class="fixed inset-0 z-[200] bg-emerald-600 translate-x-full transition-transform duration-500 flex flex-col p-12 overflow-hidden shadow-[-20px_0_60px_rgba(0,0,0,0.5)]">
+        <button id="menuCloseTrigger" class="self-end text-black text-5xl font-light mb-16 cursor-pointer hover:rotate-90 transition-transform">✕</button>
+        <nav class="flex flex-col gap-6">
+            <a href="/" class="menu-link text-5xl font-black italic uppercase tracking-tighter text-black">Main Homepage</a>
+            <a href="#nexus" class="menu-link text-5xl font-black italic uppercase tracking-tighter text-black/40 hover:text-black transition-all">Nexus</a>
+            <a href="#projects" class="menu-link text-5xl font-black italic uppercase tracking-tighter text-black/40 hover:text-black transition-all">Projects</a>
+            <a href="#skills" class="menu-link text-5xl font-black italic uppercase tracking-tighter text-black/40 hover:text-black transition-all">Skills</a>
+        </nav>
+    </div>
+
+    <section class="relative pt-60 pb-32 px-6 md:px-12 overflow-hidden border-b border-white/5">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-end">
+        
+        <div class="z-10 pb-10">
+          <div class="inline-flex items-center gap-3 mb-10 opacity-40">
+            <span class="w-12 h-[1px] bg-white"></span>
+            <span class="text-[10px] font-black uppercase tracking-[0.5em]">System Architect & Pharmacist</span>
+          </div>
+          <h1 class="text-7xl md:text-[140px] font-black leading-[0.8] tracking-tighter uppercase italic mb-12">
+            The <span class="text-emerald-500">Logic</span> <br/> of Life.
+          </h1>
+          <p class="text-xl md:text-2xl font-light text-white/60 max-w-xl leading-relaxed mb-12">
+            Fusing the clinical precision of pharmacy with the infinite scalability of full-stack engineering to build the next generation of business systems.
+          </p>
+          
+          <div class="flex flex-wrap gap-6 items-center">
+            <a href={`https://wa.me/${wa}`} class="group flex items-center gap-4 bg-emerald-600 pl-2 pr-8 py-2 rounded-full hover:scale-105 transition-all shadow-[0_0_40px_rgba(16,185,129,0.3)]">
+                <span class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-black">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.558 0 11.894-5.335 11.897-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </span>
+                <p class="font-black text-[11px] uppercase tracking-widest text-black">WhatsApp Me</p>
+            </a>
+            <div class="flex gap-4">
+                <a href="https://linkedin.com/in/xmiltonbiswasx" target="_blank" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all group">
+                    <img src="https://cdn.simpleicons.org/linkedin/ffffff" class="w-5 h-5 group-hover:invert" alt="LinkedIn" />
+                </a>
+                <a href="https://github.com/miltonbiswas/" target="_blank" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all group">
+                    <img src="https://cdn.simpleicons.org/github/ffffff" class="w-5 h-5 group-hover:invert" alt="GitHub" />
+                </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group flex justify-center lg:z-[110] lg:-mt-48">
+          <div class="w-full max-w-[550px] aspect-[4/5] rounded-[2rem] overflow-hidden grayscale hover:grayscale-0 transition-all duration-1000 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.8)] bg-slate-900 border border-white/5">
+             <img src="/PHARMA.png" class="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-[2s]" alt={name}>
+          </div>
+          <div class="absolute top-10 -left-10 bg-emerald-500 text-black px-8 py-4 rounded-full font-black uppercase text-[10px] tracking-widest shadow-2xl hidden lg:block">
+            Founder @ SRMGS
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-32 px-6 overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl md:text-7xl font-black italic uppercase tracking-tighter mb-20 leading-none text-emerald-500">Innovations.</h2>
+        <div class="flex gap-8 overflow-x-auto pb-12 snap-x snap-mandatory scroll-smooth hide-scrollbar">
+          {projects.map(p => (
+            <div class="min-w-[85vw] md:min-w-[450px] bg-white/[0.02] p-10 md:p-12 rounded-[3rem] border border-white/5 snap-center hover:border-emerald-500/40 transition-all group flex flex-col justify-between">
+              <div>
+                <span class="text-emerald-500 text-[10px] font-bold uppercase mb-4 block tracking-widest">{p.tech}</span>
+                <h3 class="text-3xl md:text-4xl font-black uppercase italic mb-6 group-hover:text-emerald-500 transition-colors leading-tight">{p.name}</h3>
+                <p class="text-white/40 text-base md:text-lg leading-relaxed font-medium">{p.desc}</p>
+              </div>
+              <div class="mt-8 flex items-center gap-2 text-emerald-500 font-black text-[10px] uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition-opacity">
+                <span>View Project</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-32 px-6 md:px-12 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20">
+            <div>
+                <h2 class="text-4xl md:text-7xl font-black italic uppercase tracking-tighter mb-12">Skills.</h2>
+                <div class="flex flex-wrap gap-3">
+                    {skillSet.map(s => <span class="px-6 py-3 rounded-full border border-white/10 font-bold text-[9px] uppercase hover:bg-emerald-500 hover:text-black transition-all">{s}</span>)}
+                </div>
+            </div>
+            <div>
+                <h2 class="text-4xl md:text-7xl font-black italic uppercase tracking-tighter mb-12">Strengths.</h2>
+                <div class="space-y-12">
+                    {strengths.map(s => (
+                        <div class="border-l border-emerald-500/20 pl-8">
+                            <h4 class="text-2xl font-black uppercase italic mb-2">{s.title}</h4>
+                            <p class="text-white/40 font-light leading-relaxed">{s.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 border-b border-white/5 bg-[#0d0d0d]">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-12 text-center md:text-left">
+        {stats.map(s => (
+          <div class="flex flex-col gap-2">
+            <p class="text-5xl font-black italic tracking-tighter text-emerald-500 leading-none">{s.value}</p>
+            <p class="text-[9px] font-bold uppercase tracking-[0.2em] opacity-40">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="certs" class="py-32 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-7xl font-black italic uppercase tracking-tighter mb-16">Credentials.</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                {certs.map(c => (
+                    <div class="p-10 bg-white/5 rounded-[2.5rem] border border-white/5 hover:border-emerald-500 transition-all">
+                        <p class="text-emerald-500 font-black text-[9px] uppercase tracking-widest mb-2">{c.issuer}</p>
+                        <h4 class="text-xl font-black uppercase mb-4">{c.name}</h4>
+                        <p class="text-white/20 text-[10px]">{c.date}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section id="nexus" class="py-32 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl md:text-7xl font-black italic uppercase tracking-tighter mb-24 leading-none text-emerald-500">Trajectory.</h2>
+        <div class="space-y-32">
+          {experience.map((e, index) => (
+            <div class="grid md:grid-cols-12 gap-8 group">
+               <div class="md:col-span-2 text-white/10 font-black text-3xl italic tracking-tighter group-hover:text-emerald-500 transition-colors">
+                  0{index + 1} // {e.year}
+               </div>
+               <div class="md:col-span-4">
+                  <h3 class="text-3xl font-black uppercase italic leading-none mb-3">{e.role}</h3>
+                  <p class="text-emerald-500 font-bold text-[10px] uppercase tracking-widest">{e.entity}</p>
+               </div>
+               <div class="md:col-span-6 border-l border-white/10 pl-10">
+                  <p class="text-lg font-medium text-white/40 leading-relaxed group-hover:text-white transition-colors">{e.impact}</p>
+               </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-24 text-center opacity-20 text-[10px] font-black uppercase tracking-[1em]">
+      © 2026 M.BISWAS // ARCHITECTING MODERN PROFITABILITY
+    </footer>
+  </main>
+
+  <script is:inline>
+    // CORE SYSTEM
+    document.documentElement.classList.add('dark');
+
+    // MOBILE MENU LOGIC (SYNCHRONIZED IDS)
+    const sideMenu = document.getElementById('mobileSideMenu');
+    
+    document.getElementById('menuOpenTrigger').onclick = () => {
+        sideMenu.classList.remove('translate-x-full');
+    };
+    
+    document.getElementById('menuCloseTrigger').onclick = () => {
+        sideMenu.classList.add('translate-x-full');
+    };
+
+    document.querySelectorAll('.menu-link').forEach(link => {
+        link.onclick = () => sideMenu.classList.add('translate-x-full');
+    });
+
+    // SMOOTH FLOW ENGINE
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+  </script>
+</Layout>

@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+:root {
+  --bg: #fcfcfc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --primary: #059669;
+  --glass: rgba(255, 255, 255, 0.7);
+  --border: rgba(0, 0, 0, 0.05);
+  --surgical-card: #ffffff;
+}
+
+.dark {
+ --bg: #030712; /* Corrected typo */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #10b981;
+  --glass: rgba(17, 24, 39, 0.85);
+  --border: rgba(255, 255, 255, 0.1);
+  --surgical-card: #0f172a;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main); /* Global text color */
+  @apply transition-colors duration-500 antialiased;
+}
+
+/* Helper classes to use in index.astro */
+.text-main { color: var(--text-main) !important; }
+.text-muted { color: var(--text-muted) !important; }
+
+/* Force dark mode overrides for Tailwind utilities */
+.dark .text-slate-500, 
+.dark .text-slate-600 {
+    color: var(--text-muted) !important;
+}
+
+.dark .text-slate-900,
+.dark .text-black {
+    color: var(--text-main) !important;
+}
+
+/* SLIDE-UP MENU */
+#mobileDrawer {
+  @apply fixed inset-0 z-[200] invisible transition-all duration-500 flex items-end;
+}
+
+#mobileDrawer.active {
+  @apply visible bg-black/40 dark:bg-black/60 backdrop-blur-sm;
+}
+
+.drawer-content {
+  @apply w-full bg-white dark:bg-slate-900 rounded-t-[3rem] p-10 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)];
+  border-top: 1px solid var(--border);
+}
+
+#mobileDrawer.active .drawer-content {
+  @apply translate-y-0;
+}
+
+.pill-nav {
+  @apply fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-[94%] max-w-6xl;
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+}
+
+.glass-card {
+  @apply bg-white/50 dark:bg-white/[0.03] backdrop-blur-xl border border-white/20 dark:border-white/5 shadow-2xl;
+}
+
+/* SURGICAL CARDS (MATCHING IMAGE) */
+.surgical-grid-card {
+  background-color: var(--surgical-card);
+  border: 1px solid var(--border);
+  @apply p-6 rounded-[2rem] transition-all duration-300 hover:border-emerald-500/50 hover:-translate-y-1 shadow-sm;
+}
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+:root {
+  --bg: #fcfcfc;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --primary: #059669;
+  --glass: rgba(255, 255, 255, 0.7);
+  --border: rgba(0, 0, 0, 0.05);
+  --surgical-card: #ffffff;
+}
+
+.dark {
+  --bg: #030712;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #10b981;
+  --glass: rgba(17, 24, 39, 0.85);
+  --border: rgba(255, 255, 255, 0.1);
+  --surgical-card: #0f172a;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  @apply transition-colors duration-500 antialiased overflow-x-hidden;
+}
+
+.text-main { color: var(--text-main) !important; }
+.text-muted { color: var(--text-muted) !important; }
+
+/* FIX: SLIDE-UP MENU LOGIC */
+#sideMenu {
+  @apply fixed inset-0 z-[200] invisible transition-all duration-500 flex items-end;
+}
+#sideMenu.active {
+  @apply visible bg-black/60 backdrop-blur-md;
+}
+#sideMenu.active nav {
+  @apply translate-x-0;
+}
+
+/* FIX: HORIZONTAL SNAP SCROLL */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.snap-scroll {
+  @apply flex gap-8 overflow-x-auto pb-12 snap-x snap-mandatory scroll-smooth;
+}
+.snap-card {
+  @apply snap-center min-w-[85vw] md:min-w-[450px];
+}
