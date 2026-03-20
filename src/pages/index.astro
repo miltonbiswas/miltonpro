@@ -3,297 +3,953 @@ import Layout from "../layouts/Layout.astro"
 import "../styles/global.css"
 
 const phone = "+916377603244"
-const wa = "916377603244"
+const wa    = "916377603244"
 const address = "Sirodi, Near Asawa Road, Sirohi Highway, Rajasthan"
+
+const aboutList = [
+  "24/7 medicine availability",
+  "Wholesale + retail operations",
+  "Cold chain maintained stock",
+  "Direct company billing",
+]
+const visionPoints = ["Reliable Distribution","Genuine Medicines","Scalable Operations"]
+const testimonials = [
+  { 
+    quote: "Finding specialized cardiac meds used to take days. Now, I just call them and it's at my clinic by the afternoon. Life-savers.", 
+    author: "Dr. Arvind S., City Heart Center" 
+  },
+  { 
+    quote: "As a pharmacy owner, I appreciate their transparency. No hidden costs, and the batch expiry dates are always far out.", 
+    author: "Owner, Mahadev Medicos" 
+  },
+  { 
+    quote: "When my father needed oxygen supplies at 2 AM, they were the only ones who picked up the phone. Truly 24/7 service.", 
+    author: "Priyanka V., Resident" 
+  },
+  { 
+    quote: "They handle our bulk surgical orders with zero errors. In two years, we haven't had a single missed delivery or wrong invoice.", 
+    author: "Admin, District General Hospital" 
+  },
+  { 
+    quote: "The only place in the district where I can consistently find genuine imported insulin. Their cold-chain storage is top-notch.", 
+    author: "Rajesh K., Regular Patient" 
+  },
+  { 
+    quote: "I’ve tried other wholesalers, but their digital billing and WhatsApp updates make the ordering process so much smoother for my staff.", 
+    author: "Dr. Mehta, Shanti Nursing Home" 
+  },
+  { 
+    quote: "Authentic medicines and very polite staff. They actually take the time to explain the dosage if you're confused.", 
+    author: "Suresh G., Local Resident" 
+  }
+]
+const trustStats  = [
+  { num: "5,000+", label: "Medical Products", sub: "A comprehensive range of medicines and surgical supplies" },
+  { num: "Same Day", label: "Express Delivery", sub: "Getting life-saving supplies to you when every minute counts" },
+  { num: "3+ Yrs", label: "Industry Expertise", sub: "A decade of dedicated service to the healthcare community" },
+  { num: "100%", label: "Quality Assured", sub: "Only sourcing from WHO-GMP certified manufacturers" },
+  { num: "10+", label: "Districts Covered", sub: "Ensuring healthcare reach across urban and rural areas" },
+  { num: "Expert", label: "Pharmacist Support", sub: "Professional consultation available for every prescription" },
+  { num: "98%", label: "Patient Satisfaction", sub: "Rated by our community for reliability and clinical care" }
+];
+const marqueeItems = ["24/7 Medicine Availability","Wholesale Supply","Retail Pharmacy","Cold Chain Storage","Emergency Response","Sirohi District #1","Genuine Medicines","Licensed Pharmacist","Fast Delivery"]
 ---
 
-<Layout title="Shri Ram Medical | #1 Wholesale & Retail Store">
+<Layout title="Shri Ram Medical | #1 Wholesale & Retail Store — Sirohi">
 
-<main class="relative min-h-screen">
-  <div class="fixed inset-0 pointer-events-none -z-10">
-    {Array.from({length: 10}).map((_, i) => (
-      <div class="pill absolute w-12 h-6 bg-emerald-500/10 rounded-full blur-[1px] animate-pulse" style={`left:${Math.random() * 100}%; top:${Math.random() * 100}%`}></div>
+<style is:global>
+/* ── INDEX-SPECIFIC OVERRIDES ── */
+.hero-wrap {
+  min-height: 100vh;
+  padding-top: calc(var(--nav-h) + 80px);
+  padding-bottom: 80px;
+  display: flex;
+  align-items: center;
+}
+.hero-text-block { position: relative; z-index: 1; }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 108px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+.hero-title .line-em { color: var(--em); }
+.hero-body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Hero card */
+.hero-card-wrap {
+  position: relative;
+}
+.hero-card-glow {
+  position: absolute; inset: -20px;
+  border-radius: 50px;
+  background: radial-gradient(circle, var(--em-dim), transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.hero-card {
+  position: relative; z-index: 1;
+}
+.hero-card-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+}
+.hero-card-icon {
+  width: 42px; height: 42px;
+  background: var(--em-dim); border: 1px solid var(--border-em);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  flex-shrink: 0;
+}
+.hero-card-label {
+  font-family: var(--font-body); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--em);
+}
+.hero-card-loc {
+  font-family: var(--font-body); font-size: 11px; color: var(--text-muted);
+}
+.hero-card-title {
+  font-family: var(--font-display); font-size: 22px; font-weight: 700;
+  letter-spacing: -0.02em; line-height: 1.2; color: var(--text); margin-bottom: 14px;
+}
+.hero-card-desc {
+  font-family: var(--font-body); font-size: 13px; color: var(--text-muted);
+  line-height: 1.7; margin-bottom: 24px;
+}
+.hero-feat-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+
+/* Floating badges */
+.float-badge-wrap { position: absolute; }
+.float-badge-1 { bottom: -20px; left: -40px; animation: floatY 4s ease-in-out infinite; }
+.float-badge-2 { top: 16px; right: -40px; animation: floatY 4s ease-in-out 2s infinite; }
+
+/* Emergency */
+.emerg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 36px; }
+.emerg-box {
+  background: var(--em-dim);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 18px;
+}
+.emerg-box-red { background: rgba(220,38,38,0.05); border-color: rgba(220,38,38,0.1); }
+.emerg-title {
+  font-family: var(--font-display); font-size: clamp(38px,6vw,76px);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 0.95;
+  margin-bottom: 20px; color: var(--text);
+}
+.emerg-call-card {
+  border-radius: 28px; padding: 48px 40px; text-align: center;
+  background: linear-gradient(135deg, rgba(127,29,29,0.15), rgba(239,68,68,0.05));
+  border: 1px solid rgba(220,38,38,0.12);
+  position: relative; overflow: hidden;
+}
+.emerg-emoji { font-size: 56px; margin-bottom: 20px; display: block; }
+.emerg-call-title {
+  font-family: var(--font-display); font-size: 26px; font-weight: 700;
+  color: var(--text); margin-bottom: 24px;
+}
+.emerg-call-num { font-size: 14px; font-weight: 700; color: var(--text-muted); margin-top: 14px; }
+.btn-red { background: #dc2626; color: #fff; box-shadow: 0 8px 28px rgba(220,38,38,0.35); }
+.btn-red:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(220,38,38,0.45); }
+
+/* Section headings */
+.section-heading {
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em;
+  color: var(--text);
+}
+.sh-xl  { font-size: clamp(40px,6vw,80px); line-height: 0.95; }
+.sh-lg  { font-size: clamp(36px,5vw,68px); line-height: 1; }
+.sh-md  { font-size: clamp(30px,4vw,52px); line-height: 1.05; }
+.sh-em  { color: var(--em); }
+.sh-serif { font-family: var(--font-serif); font-style: italic; color: var(--em); }
+
+/* About section */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-body { font-family: var(--font-body); font-size: 16px; color: var(--text-muted); line-height: 1.75; margin-bottom: 28px; }
+.about-list { display: flex; flex-direction: column; gap: 6px; }
+.bento-num { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--em); margin-bottom: 6px; }
+.bento-label { font-family: var(--font-body); font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.06em; }
+.bento-span2 { grid-column: span 2; }
+
+/* Two-col grid */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+/* Vision card (pharmacist) */
+.vision-profile-card {
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  padding: 40px;
+  text-align: center;
+  transition: box-shadow 0.4s var(--ease);
+}
+.vision-profile-card:hover { box-shadow: var(--shadow-em); }
+.vision-profile-img {
+  width: 112px; height: 112px; border-radius: 20px;
+  margin: 0 auto 24px; display: block;
+  object-fit: cover; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.vision-name {
+  font-family: var(--font-display); font-size: 32px; font-weight: 700;
+  color: var(--text); margin-bottom: 8px;
+}
+.vision-role { font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--em); margin-bottom: 16px; }
+.vision-desc { font-family: var(--font-body); font-size: 14px; color: var(--text-muted); line-height: 1.7; max-width: 320px; margin: 0 auto 24px; }
+.vision-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+.vision-green-card {
+  border-radius: 32px; padding: 40px 44px; color: #fff;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #064e3b 0%, #059669 50%, #10b981 100%);
+}
+.vision-green-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px; padding: 7px 16px;
+  font-family: var(--font-body); font-size: 11px; font-weight: 700;
+  color: #fff; margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+}
+.vision-green-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.vision-green-title { font-family: var(--font-display); font-size: clamp(28px,3.5vw,48px); font-weight: 700; line-height: 1.1; margin-bottom: 20px; }
+.vision-green-body { font-family: var(--font-body); font-size: 14px; opacity: 0.88; line-height: 1.75; max-width: 380px; margin-bottom: 28px; }
+.vision-checks { display: flex; flex-direction: column; gap: 0; }
+
+/* Wholesale CTA section */
+.wholesale-inner {
+  border-radius: 40px; padding: 80px 60px; text-align: center;
+  background: linear-gradient(135deg, #064e3b, #059669, #10b981);
+  position: relative; overflow: hidden;
+}
+.wholesale-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px; padding: 7px 18px;
+  font-family: var(--font-body); font-size: 11px; font-weight: 700;
+  color: #fff; margin-bottom: 24px;
+  backdrop-filter: blur(8px);
+}
+.wholesale-title { font-family: var(--font-display); font-size: clamp(36px,6vw,72px); font-weight: 700; color: #fff; letter-spacing: -0.03em; margin-bottom: 20px; }
+.wholesale-body { font-family: var(--font-body); font-size: 15px; color: rgba(255,255,255,0.72); max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
+.wholesale-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.btn-white { background: #fff; color: #059669; font-weight: 800; padding: 18px 40px; border-radius: 999px; font-size: 15px; font-family: var(--font-body); transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.22); }
+.btn-glass-white { background: rgba(255,255,255,0.15); color: #fff; border: 1.5px solid rgba(255,255,255,0.3); font-weight: 700; padding: 18px 40px; border-radius: 999px; font-size: 14px; font-family: var(--font-body); backdrop-filter: blur(12px); display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s; }
+.btn-glass-white:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute; bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0.4;
+}
+.scroll-hint-txt {
+  font-family: var(--font-body); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--text);
+}
+.scroll-hint-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--em), transparent);
+}
+
+/* Location */
+.map-frame {
+  width: 100%; height: 400px; display: block; border: 0;
+  filter: grayscale(15%) contrast(1.04);
+}
+
+/* Spacers */
+.mb-4  { margin-bottom: 16px; }
+.mb-6  { margin-bottom: 24px; }
+.mb-8  { margin-bottom: 32px; }
+.mb-10 { margin-bottom: 40px; }
+.mb-12 { margin-bottom: 48px; }
+.mb-16 { margin-bottom: 64px; }
+.mt-4  { margin-top: 16px; }
+.mt-6  { margin-top: 24px; }
+
+/* Flex helpers */
+.flex-center { display: flex; align-items: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.gap-6 { gap: 24px; }
+.gap-10 { gap: 40px; }
+
+/* Text helpers */
+.text-center { text-align: center; }
+.font-black { font-weight: 900; }
+.uppercase { text-transform: uppercase; }
+.tracking-wide { letter-spacing: 0.08em; }
+
+/* Width */
+.w-full { width: 100%; }
+.w-fit  { width: fit-content; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* Responsive helpers */
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .two-col { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr; }
+  .hero-feat-grid { grid-template-columns: 1fr; }
+  .emerg-grid { grid-template-columns: 1fr 1fr; }
+  .bento-span2 { grid-column: span 2; }
+  .wholesale-inner { padding: 56px 28px; }
+  .vision-profile-card { padding: 28px 20px; }
+  .vision-green-card { padding: 32px 28px; }
+  .float-badge-1 { left: 0; }
+  .float-badge-2 { right: 0; }
+}
+@media (max-width: 600px) {
+  .hero-title { font-size: clamp(44px, 10vw, 72px); }
+  .emerg-grid { grid-template-columns: 1fr; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-span2 { grid-column: span 1; }
+  .three-col { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 400px) {
+  .three-col { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+}
+</style>
+
+<!-- EFFECTS LAYER -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="cursor-glow"></div>
+<div id="page-transition"></div>
+
+<!-- BACKGROUND -->
+<div style="position:fixed;inset:0;z-index:-10;pointer-events:none;overflow:hidden" aria-hidden="true">
+  <div class="shape-blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(5,150,105,0.12),transparent 70%);top:-150px;left:-150px"></div>
+  <div class="shape-blob" style="width:400px;height:400px;background:radial-gradient(circle,rgba(5,150,105,0.07),transparent 70%);bottom:0;right:0"></div>
+  <div class="shape-dot-grid" style="inset:0;position:absolute"></div>
+  <div class="shape-ring" style="width:360px;height:360px;top:25%;right:20%"></div>
+  <div class="shape-ring" style="width:560px;height:560px;bottom:-100px;right:-100px;opacity:0.04"></div>
+</div>
+
+<!-- ════════════════ NAV ════════════════ -->
+<header class="pill-nav" id="mainNav" role="banner">
+
+  <a href="/" class="nav-logo" aria-label="Shri Ram Medical">
+    <div class="nav-logo-icon">
+      <img src="/lgo.svg" style="width:20px;filter:invert(1)" alt="" />
+    </div>
+    <div>
+      <div class="nav-logo-name">Shri Ram Medical</div>
+      <div class="nav-logo-sub">District #1 Medical</div>
+    </div>
+  </a>
+
+  <nav aria-label="Main navigation">
+    <ul class="nav-links">
+      <li><a href="#about"     class="nav-link">About</a></li>
+      <li><a href="#surgical"  class="nav-link">Surgical</a></li>
+      <li><a href="#wholesale" class="nav-link">Wholesale</a></li>
+      <li><a href="#vision"    class="nav-link">Vision</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav-actions">
+    <button id="themeToggle" aria-label="Toggle theme">
+      <span class="t-icon t-icon-sun" style="right:5px">☀️</span>
+      <span class="t-icon t-icon-moon" style="left:5px">🌙</span>
+    </button>
+    <a href={`tel:${phone}`} class="btn btn-primary btn-sm" style="display:none" id="callBtnDesktop">📞 Call Now</a>
+    <button id="menuOpen" class="btn btn-ghost btn-sm" id="menuOpenBtn" aria-label="Open menu">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+        <rect width="18" height="1.5" rx="1" fill="currentColor"/>
+        <rect y="5.25" width="12" height="1.5" rx="1" fill="currentColor"/>
+        <rect y="10.5" width="18" height="1.5" rx="1" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+
+</header>
+
+<!-- MOBILE DRAWER -->
+<div id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header">
+      <div class="nav-logo">
+        <div class="nav-logo-icon"><img src="/lgo.svg" style="width:20px;filter:invert(1)" alt="" /></div>
+        <span class="nav-logo-name">Shri Ram Medical</span>
+      </div>
+      <button class="drawer-close" id="menuClose">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#about"     class="drawer-link">About <span style="color:var(--em)">→</span></a>
+      <a href="#surgical"  class="drawer-link">Surgical <span style="color:var(--em)">→</span></a>
+      <a href="#wholesale" class="drawer-link">Wholesale <span style="color:var(--em)">→</span></a>
+      <a href="#vision"    class="drawer-link">Vision <span style="color:var(--em)">→</span></a>
+    </nav>
+    <div class="drawer-footer">
+      <a href={`https://wa.me/${wa}`} class="btn btn-primary w-full" style="justify-content:center">WhatsApp Order</a>
+      <a href={`tel:${phone}`} class="btn btn-outline w-full" style="justify-content:center">{phone}</a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="section" id="hero" style="position:relative">
+  <div class="shape-line" style="width:100%;top:0;left:0"></div>
+
+  <!-- Floating pill top right -->
+  <div style="position:absolute;top:100px;right:40px;display:none;align-items:center;gap:8px;background:var(--em-dim);border:1px solid var(--border-em);border-radius:999px;padding:7px 16px;font-family:var(--font-body);font-size:11px;font-weight:700;color:var(--em);animation:floatY 4s ease-in-out infinite" id="heroPill" data-reveal="fade">
+    <span style="width:7px;height:7px;border-radius:50%;background:var(--em)"></span>
+    Open 24/7 · Sirohi
+  </div>
+
+  <div class="section-inner" style="min-height:calc(100vh - var(--nav-h) - 80px);display:flex;align-items:center">
+    <div class="hero-grid w-full">
+
+      <!-- LEFT -->
+      <div class="hero-text-block">
+        <div class="section-chip" data-reveal="up">Sirohi District's #1 Wholesale &amp; Retail Hub</div>
+
+        <h1 class="hero-title" data-reveal="up" data-delay="1">
+          Health<br/>
+          <span class="line-em">Without</span><br/>
+          Limits.
+        </h1>
+
+        <p class="hero-body" data-reveal="up" data-delay="2">
+          Rajasthan's premier medical infrastructure. 24/7 service, massive wholesale inventory, and professional pharmaceutical care trusted by clinics across Sirohi.
+        </p>
+
+        <div class="hero-actions" data-reveal="up" data-delay="3">
+          <a href={`https://wa.me/${wa}`} class="btn btn-primary btn-lg magnetic-btn">
+            Order on WhatsApp
+          </a>
+          <a href="#wholesale" class="btn btn-outline btn-lg magnetic-btn">
+            Wholesale Hub
+          </a>
+        </div>
+
+        <div class="hero-badges" data-reveal="up" data-delay="4">
+          <span class="badge">Licensed</span>
+          <span class="badge">Verified Stock</span>
+          <span class="badge">Fast Response</span>
+          <span class="badge">50+ Clinics</span>
+        </div>
+      </div>
+
+      <!-- RIGHT — CARD -->
+      <div data-reveal="right" data-delay="2">
+        <div class="hero-card-wrap">
+          <div class="hero-card-glow"></div>
+          <div class="glass-card tilt-card p-10" id="heroCard" style="padding:36px">
+            <div class="tilt-card-inner">
+              <div class="hero-card-header">
+                <div class="hero-card-icon">🏥</div>
+                <div>
+                  <div class="hero-card-label">Trusted By Clinics &amp; Doctors</div>
+                  <div class="hero-card-loc">Sirohi · Rajasthan</div>
+                </div>
+              </div>
+              <div class="hero-card-title">Supplying Medicines Across Sirohi With Reliability &amp; Speed</div>
+              <div class="hero-card-desc">From small clinics to bulk hospital supply, we ensure genuine medicines, proper storage, and fast availability.</div>
+              <div class="hero-feat-grid">
+                <div class="feat-item">✅ Licensed Supply</div>
+                <div class="feat-item">🔬 Verified Stock</div>
+                <div class="feat-item">⚡ Fast Response</div>
+                <div class="feat-item">🌐 Local Trust</div>
+              </div>
+            </div>
+          </div>
+          <!-- Floating stats -->
+          <div class="float-badge-wrap float-badge-1">
+            <div class="stat-badge">
+              <div class="stat-badge-num">10K+</div>
+              <div class="stat-badge-lbl">Medicines Stocked</div>
+            </div>
+          </div>
+          <div class="float-badge-wrap float-badge-2">
+            <div class="stat-badge">
+              <div class="stat-badge-num">24/7</div>
+              <div class="stat-badge-lbl">Always Open</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="scroll-hint" data-reveal="fade" data-delay="5">
+    <div class="scroll-hint-txt">Scroll</div>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- ════════════════ MARQUEE ════════════════ -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    {[...marqueeItems,...marqueeItems].map(item => (
+      <span class="marquee-item"><span class="marquee-dot"></span>{item}</span>
     ))}
   </div>
+</div>
 
-  <header class="pill-nav px-6 py-3 flex justify-between items-center">
-    <div class="flex items-center gap-3">
-      <div class="bg-emerald-600 p-2 rounded-full shadow-lg">
-        <img src="/lgo.svg" class="w-6 invert">
-      </div>
-      <div class="hidden sm:block text-left">
-        <p class="font-black text-sm tracking-tighter uppercase text-main">Shri Ram Medical</p>
-        <p class="text-[8px] font-bold text-emerald-600 uppercase tracking-widest leading-none mt-1">District #1 Medical</p>
-      </div>
-    </div>
+<!-- ════════════════ EMERGENCY ════════════════ -->
+<section class="section" id="emergency">
+  <div class="section-inner">
+    <div class="two-col gap-10" style="align-items:center">
 
-    <nav class="hidden lg:flex gap-8 text-[9px] font-black uppercase tracking-widest text-muted opacity-70">
-      <a href="#search" class="hover:text-emerald-500 transition">Search</a>
-      <a href="#surgical" class="hover:text-emerald-500 transition">Surgical</a>
-      <a href="#wholesale" class="hover:text-emerald-500 transition">Wholesale</a>
-      <a href="#vision" class="hover:text-emerald-500 transition">Vision</a>
-    </nav>
-
-    <div class="flex items-center gap-3">
-      <button id="themeToggle" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-lg cursor-pointer transition-transform active:scale-90">🌙</button>
-      <button id="menuOpen" class="lg:hidden w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center cursor-pointer">☰</button>
-      <a href={`tel:${phone}`} class="hidden lg:block bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-5 py-2.5 rounded-full font-black text-[10px] tracking-widest uppercase">Call Now</a>
-    </div>
-  </header>
-
-  <div id="mobileDrawer">
-    <div class="drawer-content">
-        <div class="flex justify-between items-center mb-10">
-            <div class="w-12 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
-            <button id="menuClose" class="text-2xl font-bold p-2 bg-slate-100 dark:bg-slate-800 rounded-full w-10 h-10 flex items-center justify-center text-main cursor-pointer">✕</button>
+      <div>
+        <div class="section-chip" data-reveal="up">Emergency Services</div>
+        <div class="emerg-title" data-reveal="up" data-delay="1">
+          Emergency<br/>
+          <span style="color:#dc2626">Response</span>
         </div>
-        <div class="flex flex-col gap-6 text-center">
-            <a href="#search" class="menu-link text-3xl font-black italic tracking-tighter uppercase text-main">Search</a>
-            <a href="#surgical" class="menu-link text-3xl font-black italic tracking-tighter uppercase text-main">Surgical</a>
-            <a href="#wholesale" class="menu-link text-3xl font-black italic tracking-tighter uppercase text-emerald-500">Wholesale</a>
-            <a href="#vision" class="menu-link text-3xl font-black italic tracking-tighter uppercase text-main">Company Vision</a>
+        <p style="font-family:var(--font-body);font-size:16px;color:var(--text-muted);max-width:440px;line-height:1.7;margin-bottom:28px" data-reveal="up" data-delay="2">
+          Immediate access to trauma care supplies, emergency medicines, and critical healthcare essentials. We never close.
+        </p>
+        <div class="emerg-grid" data-reveal="up" data-delay="3">
+          <div class="emerg-item emerg-box-red"><span style="font-size:20px">🩹</span><span style="font-family:var(--font-body);font-weight:700">Trauma Kits</span></div>
+          <div class="emerg-item emerg-box-red"><span style="font-size:20px">💉</span><span style="font-family:var(--font-body);font-weight:700">Injections</span></div>
+          <div class="emerg-item emerg-box-red"><span style="font-size:20px">🧴</span><span style="font-family:var(--font-body);font-weight:700">Antiseptics</span></div>
+          <div class="emerg-item emerg-box-red"><span style="font-size:20px">🚑</span><span style="font-family:var(--font-body);font-weight:700">Fast Access</span></div>
         </div>
+      </div>
+
+      <div data-reveal="left" data-delay="2">
+        <div class="emerg-call-card">
+          <div id="threeContainer" style="position:absolute;inset:0;opacity:0.5;pointer-events:none;z-index:0"></div>
+          <div style="position:relative;z-index:1">
+            <span class="emerg-emoji">🚨</span>
+            <div class="emerg-call-title">Need Immediate Medicine?</div>
+            <a href={`tel:${phone}`} class="btn btn-red btn-lg magnetic-btn">📞 CALL HOTLINE</a>
+            <div class="emerg-call-num">{phone}</div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
+</section>
 
-  <section class="pt-48 pb-20 px-6 text-center">
-    <div class="max-w-7xl mx-auto">
-      <span class="inline-block px-4 py-2 rounded-full bg-emerald-500/10 text-emerald-600 text-[10px] font-black tracking-widest uppercase mb-6 border border-emerald-500/20">
-        Sirohi District's #1 Wholesale & Retail Hub
-      </span>
-      <h1 class="text-6xl md:text-[110px] font-black leading-[0.8] tracking-tighter mb-10 uppercase italic text-main">
-        Health <br/> Without <span class="text-emerald-600">Limits.</span>
-      </h1>
-      <p class="max-w-2xl mx-auto text-lg text-muted font-medium mb-12 leading-relaxed">
-        Rajasthan's premier medical infrastructure. 24/7 service, massive wholesale inventory, and professional pharmaceutical care at the district's lowest prices.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href={`https://wa.me/${wa}`} class="bg-emerald-600 text-white px-10 py-5 rounded-[2rem] font-black text-xs uppercase tracking-widest shadow-2xl shadow-emerald-500/30">Order On WhatsApp</a>
-        <a href="#wholesale" class="bg-white/50 dark:bg-white/5 backdrop-blur-md px-10 py-5 rounded-[2rem] font-black text-xs uppercase tracking-widest border border-emerald-500/10 text-main hover:bg-emerald-500 hover:text-white transition-all">Wholesale Hub</a>
-      </div>
-    </div>
-  </section>
+<!-- ════════════════ ABOUT ════════════════ -->
+<section class="section" id="about" style="position:relative">
+  <div class="shape-blob" style="width:350px;height:350px;background:radial-gradient(circle,rgba(5,150,105,0.08),transparent 70%);top:0;right:0" aria-hidden="true"></div>
 
-  <section class="py-24 px-6 bg-red-500/5 dark:bg-red-500/10 border-y border-red-500/10">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+  <div class="section-inner">
+    <div class="about-grid">
+
       <div>
-        <span class="text-red-500 font-black text-[10px] tracking-[0.3em] uppercase mb-4 block">Quick Response</span>
-        <h2 class="text-5xl font-black italic tracking-tighter uppercase text-main mb-6 leading-none">First Aid & <br/> <span class="text-red-600">Emergency Care.</span></h2>
-        <p class="text-muted font-medium mb-10 leading-relaxed">We stock essential medical supplies for emergency treatment including specialized wound dressings, antiseptic solutions, and trauma kits for immediate injury response.</p>
-        <div class="grid grid-cols-2 gap-4">
-          <div class="p-6 bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-red-500/10">
-            <p class="text-3xl mb-2">🩹</p>
-            <p class="font-black uppercase text-xs text-main">Wound Care</p>
-          </div>
-          <div class="p-6 bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-red-500/10">
-            <p class="text-3xl mb-2">🧴</p>
-            <p class="font-black uppercase text-xs text-main">Antiseptics</p>
-          </div>
-        </div>
-      </div>
-      <div class="glass-card p-10 rounded-[3rem] border-red-500/20 text-center">
-        <h4 class="text-2xl font-black text-main uppercase italic mb-6">Need Emergency Meds?</h4>
-        <p class="text-muted mb-8 italic font-medium">Check availability instantly via our dedicated hotline.</p>
-        <a href={`tel:${phone}`} class="inline-block bg-red-600 text-white px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-red-500/20">CALL HOTLINE NOW</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="surgical" class="py-24 px-6 bg-slate-50/50 dark:bg-slate-900/20">
-    <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-4xl md:text-6xl font-black italic tracking-tighter uppercase mb-16 text-main">Surgical & <span class="text-emerald-500">Diagnostic</span></h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="surgical-grid-card">
-          <div class="text-4xl mb-6">🩺</div>
-          <h3 class="text-xl font-black uppercase mb-4 text-main">Diagnostic</h3>
-          <p class="text-sm font-medium leading-relaxed text-muted">Digital BP Monitors, Pulse Oximeters, and Nebulizers.</p>
-        </div>
-        <div class="surgical-grid-card">
-          <div class="text-4xl mb-6">🩼</div>
-          <h3 class="text-xl font-black uppercase mb-4 text-main">Orthopedic</h3>
-          <p class="text-sm font-medium leading-relaxed text-muted">Wheelchairs, Walkers, and specialized Knee Braces.</p>
-        </div>
-        <div class="surgical-grid-card border-emerald-500/30">
-          <div class="text-4xl mb-6">🩹</div>
-          <h3 class="text-xl font-black uppercase mb-4 text-main">Consumables</h3>
-          <p class="text-sm font-medium leading-relaxed text-muted">IV Sets, Sutures, and Professional Surgical Kits.</p>
-        </div>
-        <div class="surgical-grid-card">
-          <div class="text-4xl mb-6">🧪</div>
-          <h3 class="text-xl font-black uppercase mb-4 text-main">Lab Supplies</h3>
-          <p class="text-sm font-medium leading-relaxed text-muted">Slides, test tubes, and chemical reagents for clinics.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-24 px-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="bg-slate-900 dark:bg-slate-900/40 rounded-[4rem] p-12 md:p-20 text-white relative overflow-hidden">
-        <div class="absolute bottom-0 right-0 w-64 h-64 bg-emerald-500/10 blur-[100px]"></div>
-        <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
-          <div>
-            <h2 class="text-5xl font-black italic tracking-tighter uppercase leading-none mb-6">Vitamins & <br/> <span class="text-emerald-400">Nutrition.</span></h2>
-            <p class="text-slate-400 text-lg font-medium leading-relaxed mb-10">Boost your immunity and energy levels with our curated range of multivitamins, protein formulations, and specialized mineral supplements for all ages.</p>
-            <ul class="space-y-4 font-bold text-sm text-emerald-100">
-               <li class="flex items-center gap-3"> <span class="w-2 h-2 bg-emerald-500 rounded-full"></span> Immunity & Bone Health</li>
-               <li class="flex items-center gap-3"> <span class="w-2 h-2 bg-emerald-500 rounded-full"></span> Dietary Supplements</li>
-               <li class="flex items-center gap-3"> <span class="w-2 h-2 bg-emerald-500 rounded-full"></span> Protein Formulations</li>
-            </ul>
-          </div>
-          <div class="grid grid-cols-2 gap-6">
-            <div class="glass-card p-10 rounded-[3rem] text-center border-white/5">
-              <p class="text-4xl mb-2">⚡</p>
-              <p class="font-black uppercase text-[10px] tracking-widest text-emerald-400">Energy</p>
+        <div class="section-chip" data-reveal="up">Who We Are</div>
+        <h2 class="section-heading sh-lg mb-8" data-reveal="up" data-delay="1">
+          More Than<br/>a Pharmacy
+        </h2>
+        <p class="about-body" data-reveal="up" data-delay="2">
+          Shri Ram Medical is not just a store — it is a trusted medical supply system serving clinics, hospitals, and individuals across Sirohi for over 5 years.
+        </p>
+        <div class="about-list" data-reveal="up" data-delay="3">
+          {aboutList.map(item => (
+            <div class="about-check">
+              <div class="about-check-icon">✓</div>
+              <span>{item}</span>
             </div>
-            <div class="glass-card p-10 rounded-[3rem] text-center border-white/5">
-              <p class="text-4xl mb-2">🛡️</p>
-              <p class="font-black uppercase text-[10px] tracking-widest text-emerald-400">Immunity</p>
-            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bento-grid" data-reveal="right" data-delay="2" style="grid-template-columns:1fr 1fr">
+        <div class="bento-card bento-span2">
+          <div class="bento-num">10,000+</div>
+          <div class="bento-label">Medicines Stocked</div>
+        </div>
+        <div class="bento-card">
+          <div class="bento-num">100+</div>
+          <div class="bento-label">Customers</div>
+        </div>
+        <div class="bento-card">
+          <div class="bento-num">50+</div>
+          <div class="bento-label">Clinics</div>
+        </div>
+        <div class="bento-card bento-span2" style="background:linear-gradient(135deg,var(--em-dim),transparent)">
+          <div class="bento-num" style="font-size:22px">Serving Entire Sirohi District</div>
+          <div class="bento-label">Retail · Wholesale · Emergency</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ SURGICAL ════════════════ -->
+<section class="section" id="surgical">
+  <div class="section-inner">
+
+    <div class="flex-between flex-wrap gap-6 mb-16">
+      <div>
+        <div class="section-chip" data-reveal="up">Product Range</div>
+        <h2 class="section-heading sh-xl" data-reveal="up" data-delay="1">
+          Surgical<br/><span class="sh-em">Systems</span>
+        </h2>
+      </div>
+      <p style="font-family:var(--font-body);font-size:14px;color:var(--text-muted);max-width:280px;line-height:1.7" data-reveal="up" data-delay="2">
+        Complete medical infrastructure covering diagnostics, surgical tools, and healthcare essentials.
+      </p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:48px">
+
+      <div data-reveal="up">
+        <div class="section-title">Diagnostic Systems</div>
+        <div class="system-grid">
+          <div class="system-card big distort-hover"><span style="font-size:26px;display:block;margin-bottom:12px">📟</span>Digital BP Monitor</div>
+          <div class="system-card big distort-hover"><span style="font-size:26px;display:block;margin-bottom:12px">🫁</span>Pulse Oximeter</div>
+          <div class="system-card big distort-hover"><span style="font-size:26px;display:block;margin-bottom:12px">🌡️</span>Nebulizer Machine</div>
+          <div class="system-card big distort-hover"><span style="font-size:26px;display:block;margin-bottom:12px">🌡️</span>Thermometers</div>
+        </div>
+      </div>
+
+      <div data-reveal="up">
+        <div class="section-title">Surgical Systems</div>
+        <div class="system-grid">
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🩹</span>Sutures &amp; Dressings</div>
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🧤</span>Surgical Gloves</div>
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🧫</span>IV Sets</div>
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🔬</span>OT Instruments</div>
+        </div>
+      </div>
+
+      <div data-reveal="up">
+        <div class="section-title">Personal Care</div>
+        <div class="system-grid">
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🧼</span>Hygiene</div>
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🪥</span>Oral Care</div>
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🧴</span>Skin Care</div>
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">💆</span>Hair Care</div>
+        </div>
+      </div>
+
+      <div data-reveal="up">
+        <div class="section-title">Medical Devices</div>
+        <div class="system-grid">
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">📊</span>Glucometer</div>
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🪑</span>Wheelchair</div>
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🩼</span>Walker</div>
+          <div class="system-card distort-hover"><span style="font-size:22px;display:block;margin-bottom:10px">🛏️</span>Hospital Beds</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TRUST STATS ════════════════ -->
+<section class="section" style="position:relative;overflow:hidden">
+  <div class="shape-blob" style="width:100%;height:300px;background:radial-gradient(ellipse,rgba(5,150,105,0.06),transparent 70%);top:0;left:0" aria-hidden="true"></div>
+  <div class="section-inner">
+    <h2 class="section-heading sh-md text-center mb-12" data-reveal="up">
+      Trusted by Healthcare<br/>
+      <span class="sh-serif">Professionals</span>
+    </h2>
+    <div class="three-col" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+      {trustStats.map(s => (
+        <div class="trust-card" data-reveal="up">
+          <div style="font-family:var(--font-display);font-size:48px;font-weight:700;color:var(--em);margin-bottom:8px">{s.num}</div>
+          <div style="font-family:var(--font-body);font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px">{s.label}</div>
+          <div style="font-family:var(--font-body);font-size:13px;color:var(--text-muted);line-height:1.6">{s.sub}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ VISION ════════════════ -->
+<section class="section" id="vision">
+  <div class="section-inner">
+    <div class="section-chip mx-auto w-fit mb-12" data-reveal="up">Meet the Pharmacist</div>
+
+    <div class="two-col gap-10">
+
+      <!-- Profile card -->
+      <div class="vision-profile-card tilt-card" id="profileTiltCard" data-reveal="left">
+        <div class="tilt-card-inner">
+          <div style="position:relative;display:inline-block;margin-bottom:24px">
+            <img src="/PHARMA.png" class="vision-profile-img" alt="Milton Biswas" />
+            <div style="position:absolute;bottom:-8px;right:-8px;width:28px;height:28px;background:var(--em);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:700;box-shadow:0 4px 12px var(--em-glow)">✓</div>
+          </div>
+          <div class="vision-name">Milton <span style="color:var(--em)">Biswas</span></div>
+          <div class="vision-role">Licensed Pharmacist · Full-Stack Developer</div>
+          <div class="vision-desc">Focused on building scalable and reliable healthcare supply systems. Bridging pharmacy expertise with modern tech.</div>
+          <div class="vision-badges">
+            <span class="badge">Certified Pharmacist</span>
+            <span class="badge">Clinical Expertise</span>
+            <span class="badge">Supply Chain</span>
+            <span class="badge">Full-Stack Dev</span>
+          </div>
+          <a href="/profile" class="btn btn-dark btn-lg magnetic-btn w-full" style="justify-content:center">
+            View Full Profile →
+          </a>
+        </div>
+      </div>
+
+      <!-- Vision card -->
+      <div class="vision-green-card tilt-card" id="visionTiltCard" data-reveal="right">
+        <div class="shape-ring" style="width:200px;height:200px;bottom:-60px;right:-60px;border-color:rgba(255,255,255,0.1)"></div>
+        <div class="tilt-card-inner" style="position:relative;z-index:1">
+          <div class="vision-green-tag">
+            <span class="vision-green-dot"></span>
+            Our Vision
+          </div>
+          <div class="vision-green-title">
+            Healthcare<br/>Infrastructure
+          </div>
+          <div class="vision-green-body">
+            Building Rajasthan's most reliable medical supply backbone — ensuring every patient gets timely access to essential medicines.
+          </div>
+          <div class="vision-checks">
+            {visionPoints.map(item => (
+              <div class="vision-check">
+                <div class="vision-check-dot">✓</div>
+                {item}
+              </div>
+            ))}
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="vision" class="py-24 px-6">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8">
-      
-      <div class="bg-white/50 dark:bg-slate-900/40 backdrop-blur-xl border border-emerald-500/10 rounded-[3.5rem] p-10 md:p-12 flex flex-col items-center md:items-start text-center md:text-left transition-all duration-500 hover:shadow-2xl hover:shadow-emerald-500/10">
-        
-        <div class="relative w-40 h-40 md:w-48 md:h-48 rounded-[3rem] overflow-hidden bg-emerald-500 mb-8 border-4 border-white dark:border-slate-800 shadow-2xl shadow-emerald-500/20 group">
-           <img src="/PHARMA.png" class="w-full h-full object-cover scale-110 transition-transform duration-700 group-hover:scale-125" alt="Pharmacist Milton Biswas">
-           <div class="absolute inset-0 bg-gradient-to-tr from-emerald-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        </div>
-
-        <div class="flex flex-col">
-          <div class="flex items-center justify-center md:justify-start gap-2 mb-3">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span class="text-[10px] font-black text-emerald-500 uppercase tracking-[0.2em]">Licensed Pharmacist</span>
-          </div>
-          
-          <h2 class="text-4xl md:text-5xl font-black tracking-tighter uppercase italic text-main mb-4 leading-none">
-            Milton <span class="text-emerald-600">Biswas</span>
-          </h2>
-          
-          <p class="text-base font-medium text-muted mb-10 leading-relaxed max-w-md">
-            Providing 24/7 professional healthcare guidance. Expert in clinical pharmacy, retail safety protocols, and large-scale medical procurement for the Sirohi region.
-          </p>
-
-          <div class="flex flex-wrap items-center justify-center md:justify-start gap-6">
-            <a href="/profile" class="bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-10 py-5 rounded-2xl font-black text-[10px] tracking-widest uppercase hover:bg-emerald-600 dark:hover:bg-emerald-500 dark:hover:text-white transition-all shadow-xl active:scale-95">
-              View Full Profile
-            </a>
-            
-            <div class="flex gap-3">
-              <a href="#" class="w-10 h-10 rounded-full border border-emerald-500/20 flex items-center justify-center transition-all hover:bg-emerald-500 hover:border-emerald-500 group/icon">
-                <svg class="w-4 h-4 text-main group-hover/icon:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-              </a>
-              <a href="#" class="w-10 h-10 rounded-full border border-emerald-500/20 flex items-center justify-center transition-all hover:bg-emerald-500 hover:border-emerald-500 group/icon">
-                <svg class="w-4 h-4 text-main group-hover/icon:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-emerald-600 rounded-[3.5rem] p-10 md:p-12 text-white flex flex-col justify-center relative overflow-hidden shadow-2xl">
-        <div class="absolute top-0 right-0 p-8 opacity-10 text-9xl">🏛️</div>
-        <span class="text-[10px] font-black text-emerald-100 uppercase tracking-[0.3em] mb-4">Our Core Vision</span>
-        <h2 class="text-4xl md:text-5xl font-black tracking-tighter uppercase italic leading-none mb-6">Redefining <br/> Healthcare Access.</h2>
-        <p class="text-emerald-50 font-medium leading-relaxed mb-8 opacity-90 italic">To become the backbone of Rajasthan's medical supply chain by ensuring every village and town gets life-saving drugs at wholesale costs without compromising quality.</p>
-        <div class="flex gap-4">
-            <div class="bg-white/10 px-4 py-2 rounded-xl text-[9px] font-bold uppercase tracking-widest">100% Transparency</div>
-            <div class="bg-white/10 px-4 py-2 rounded-xl text-[9px] font-bold uppercase tracking-widest">Zero Compromise</div>
-        </div>
-      </div>
 
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="py-24 px-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="text-center">
-          <p class="text-main font-black text-2xl mb-2">Authorized</p>
-          <p class="text-muted font-medium text-sm">Distributor Supply</p>
+<!-- ════════════════ TESTIMONIALS ════════════════ -->
+<section class="section">
+  <div class="section-inner">
+    <h2 class="section-heading sh-md text-center mb-12" data-reveal="up">
+      What People <span class="sh-serif">Say</span>
+    </h2>
+    <div class="three-col" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+      {testimonials.map(t => (
+        <div class="testimonial-card" data-reveal="up">
+          <div style="font-family:var(--font-display);font-size:40px;font-weight:700;color:var(--em);margin-bottom:16px;line-height:1">"</div>
+          <p>{t.quote}</p>
+          <span>— {t.author}</span>
         </div>
-        <div class="text-center">
-          <p class="text-main font-black text-2xl mb-2">Cold-Chain</p>
-          <p class="text-muted font-medium text-sm">Proper Medicine Storage</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ WHOLESALE ════════════════ -->
+<section class="section" id="wholesale">
+  <div class="section-inner">
+    <div class="wholesale-inner">
+      <div class="shape-ring" style="width:300px;height:300px;top:-80px;right:-80px;border-color:rgba(255,255,255,0.1)"></div>
+      <div class="shape-ring" style="width:220px;height:220px;bottom:-60px;left:-60px;border-color:rgba(255,255,255,0.1)"></div>
+      <div style="position:relative;z-index:1">
+        <div class="wholesale-tag" data-reveal="up">
+          <span style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.7)"></span>
+          Wholesale Hub
         </div>
-        <div class="text-center">
-          <p class="text-main font-black text-2xl mb-2">Expert</p>
-          <p class="text-muted font-medium text-sm">Dosage Clarification</p>
+        <div class="wholesale-title" data-reveal="up" data-delay="1">Bulk Distribution Hub</div>
+        <div class="wholesale-body" data-reveal="up" data-delay="2">
+          Supply contracts for hospitals and clinics with verified stock, competitive pricing, and guaranteed availability.
         </div>
-        <div class="text-center">
-          <p class="text-main font-black text-2xl mb-2">Fast</p>
-          <p class="text-muted font-medium text-sm">WhatsApp Response</p>
+        <div class="wholesale-btns" data-reveal="up" data-delay="3">
+          <a href={`https://wa.me/${wa}?text=WholesaleQuery`} class="btn-white magnetic-btn">Get Quotation →</a>
+          <a href={`tel:${phone}`} class="btn-glass-white magnetic-btn">📞 Call Directly</a>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="wholesale" class="py-20 px-6 bg-slate-900 text-white rounded-[4rem] mx-4 md:mx-10 mb-20 shadow-2xl overflow-hidden relative text-center">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-5xl font-black uppercase italic tracking-tighter mb-6 text-white">Bulk Distribution Hub</h2>
-      <p class="text-slate-400 font-medium mb-12">Supply contracts for Nursing Homes, Hospitals, and Local Clinics. Get genuine pharmaceutical stocks with direct company billing and cold-chain safety.</p>
-      <a href={`https://wa.me/${wa}?text=WholesaleQuery`} class="bg-emerald-600 text-white px-12 py-6 rounded-3xl font-black text-sm uppercase tracking-widest hover:scale-105 transition-all">Get Wholesale Quotation</a>
+<!-- ════════════════ LOCATION ════════════════ -->
+<section class="section" id="location">
+  <div class="section-inner">
+    <div class="text-center mb-12" data-reveal="up">
+      <div class="section-chip mx-auto w-fit mb-4">Find Us</div>
+      <h2 class="section-heading sh-lg">Our Location</h2>
     </div>
-  </section>
-
-  <section id="location" class="py-20 px-6 text-center">
-    <h2 class="text-5xl font-black tracking-tighter uppercase italic text-main mb-12">The Medical Hub.</h2>
-    <div class="max-w-6xl mx-auto glass-card p-4 rounded-[4rem]">
-       <iframe class="w-full h-[450px] rounded-[3rem] grayscale dark:invert" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.523165171347!2d72.68424971170263!3d24.70891327793696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39432bce422738a3%3A0x7e205b7f5d191e4b!2sShri%20Ram%20Medical%20%26%20General%20Store!5e0!3m2!1sen!2sin!4v1773893991869!5m2!1sen!2sin"></iframe>
+    <div class="glass-card" style="overflow:hidden" data-reveal="up" data-delay="1">
+      <iframe
+        class="map-frame"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.5230233163593!2d72.68425507604347!3d24.70891815130345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39432bce422738a3%3A0x7e205b7f5d191e4b!2sShri%20Ram%20Medical%20%26%20General%20Store!5e0!3m2!1sen!2sin!4v1773983927165!5m2!1sen!2sin"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Shri Ram Medical Location">
+      </iframe>
     </div>
-    <p class="mt-8 text-xl font-bold text-main">{address}</p>
-  </section>
+    <div class="text-center mt-6" data-reveal="up" data-delay="2">
+      <p style="font-family:var(--font-body);font-weight:700;color:var(--text)">📍 {address}</p>
+      <p style="font-family:var(--font-body);font-size:13px;color:var(--text-muted);margin-top:6px">Open 24 hours · 7 days a week</p>
+    </div>
+  </div>
+</section>
 
-  <footer class="py-20 text-center opacity-30 text-[10px] font-black uppercase tracking-[0.8em] text-main">
-    © 2026 Shri Ram Groups | Milton Biswas Developers®
-  </footer>
-
-  <a href={`https://wa.me/${wa}`} class="fixed bottom-10 right-10 z-[300] bg-emerald-500 text-white p-5 rounded-full shadow-2xl hover:scale-110 transition-transform">
-    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.558 0 11.894-5.335 11.897-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
 </main>
 
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer style="border-top:1px solid var(--border);padding:32px 60px">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+    <div style="font-family:var(--font-body);font-size:13px;color:var(--text-muted)">© 2026 Shri Ram Groups · Milton Biswas Developers</div>
+    <div style="display:flex;gap:24px">
+      <a href="/profile" style="font-family:var(--font-body);font-size:13px;font-weight:700;color:var(--text-muted);transition:color 0.3s" onmouseover="this.style.color='var(--em)'" onmouseout="this.style.color='var(--text-muted)'">Profile</a>
+      <a href={`tel:${phone}`} style="font-family:var(--font-body);font-size:13px;font-weight:700;color:var(--text-muted);transition:color 0.3s" onmouseover="this.style.color='var(--em)'" onmouseout="this.style.color='var(--text-muted)'">Call</a>
+      <a href={`https://wa.me/${wa}`} style="font-family:var(--font-body);font-size:13px;font-weight:700;color:var(--text-muted);transition:color 0.3s" onmouseover="this.style.color='var(--em)'" onmouseout="this.style.color='var(--text-muted)'">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
 <script is:inline>
-  // SMOOTH SCROLL OPTIMIZATION
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      document.querySelector(this.getAttribute('href')).scrollIntoView({
-        behavior: 'smooth'
-      });
-    });
+(function(){
+"use strict";
+
+/* Show desktop elements at correct breakpoint */
+const callBtn = document.getElementById("callBtnDesktop");
+const heroPill = document.getElementById("heroPill");
+const updateBreakpoint = () => {
+  const wide = window.innerWidth >= 1024;
+  if(callBtn) callBtn.style.display = wide ? "inline-flex" : "none";
+  if(heroPill) heroPill.style.display = wide ? "flex" : "none";
+};
+updateBreakpoint();
+window.addEventListener("resize", updateBreakpoint, {passive:true});
+
+/* LERP cursor */
+const glow=document.getElementById("cursor-glow"),cur=document.getElementById("cursor"),ring=document.getElementById("cursor-ring");
+let mx=0,my=0,gx=0,gy=0,rx=0,ry=0;
+window.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){
+  gx+=(mx-gx)*0.06;gy+=(my-gy)*0.06;rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  if(glow){glow.style.left=gx+"px";glow.style.top=gy+"px";}
+  if(cur){cur.style.left=mx+"px";cur.style.top=my+"px";}
+  if(ring){ring.style.left=rx+"px";ring.style.top=ry+"px";}
+  requestAnimationFrame(loop);
+})();
+
+/* Theme */
+const themeBtn=document.getElementById("themeToggle");
+const applyTheme=t=>{document.documentElement.classList.toggle("dark",t==="dark");localStorage.setItem("theme",t);};
+applyTheme(localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+themeBtn&&themeBtn.addEventListener("click",()=>applyTheme(document.documentElement.classList.contains("dark")?"light":"dark"));
+
+/* Drawer */
+const drawer=document.getElementById("mobileDrawer"),overlay=document.getElementById("drawerOverlay"),openBtn=document.getElementById("menuOpen"),closeBtn=document.getElementById("menuClose");
+const openD=()=>{drawer&&drawer.classList.add("active");document.body.style.overflow="hidden";};
+const closeD=()=>{drawer&&drawer.classList.remove("active");document.body.style.overflow="";};
+openBtn&&openBtn.addEventListener("click",openD);
+closeBtn&&closeBtn.addEventListener("click",closeD);
+overlay&&overlay.addEventListener("click",closeD);
+document.querySelectorAll(".drawer-link").forEach(l=>l.addEventListener("click",closeD));
+
+/* Nav shrink */
+const nav=document.getElementById("mainNav");
+window.addEventListener("scroll",()=>{nav&&nav.classList.toggle("shrunk",window.scrollY>80);},{passive:true});
+
+/* Active links */
+const secs=document.querySelectorAll("section[id]"),nls=document.querySelectorAll(".nav-link");
+new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){nls.forEach(l=>l.classList.remove("active"));const a=document.querySelector(`.nav-link[href="#${e.target.id}"]`);a&&a.classList.add("active");}}),{threshold:0.4}).observe.call(new IntersectionObserver(()=>{}),document.body);
+const ioNav=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){nls.forEach(l=>l.classList.remove("active"));const a=document.querySelector(`.nav-link[href="#${e.target.id}"]`);a&&a.classList.add("active");}}),{threshold:0.4});
+secs.forEach(s=>ioNav.observe(s));
+
+/* Scroll reveal */
+const ioRev=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("revealed");ioRev.unobserve(e.target);}}),{threshold:0.10});
+document.querySelectorAll("[data-reveal]").forEach(el=>ioRev.observe(el));
+
+/* Smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener("click",function(e){
+    const t=document.querySelector(this.getAttribute("href"));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-96,behavior:"smooth"});}
   });
+});
 
-  const themeToggle = document.getElementById('themeToggle');
-  const updateIcons = () => {
-    const isDark = document.documentElement.classList.contains('dark');
-    themeToggle.innerText = isDark ? '☀️' : '🌙';
-  };
+/* Page transitions */
+const pt=document.getElementById("page-transition");
+document.querySelectorAll("a[href]:not([href^='#']):not([href^='tel']):not([href^='http']):not([target])").forEach(a=>{
+  if(a.hostname===location.hostname&&!a.href.includes("wa.me")){
+    a.addEventListener("click",function(e){e.preventDefault();const h=this.href;if(pt){pt.classList.remove("leaving");pt.classList.add("entering");setTimeout(()=>{window.location.href=h;},500);}});
+  }
+});
+if(pt){pt.classList.add("leaving");setTimeout(()=>pt.classList.remove("leaving"),600);}
 
-  themeToggle.onclick = () => {
-    document.documentElement.classList.toggle('dark');
-    const isDark = document.documentElement.classList.contains('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    updateIcons();
-  };
-  
-  if(localStorage.getItem('theme') === 'dark') { document.documentElement.classList.add('dark'); }
-  updateIcons();
+/* Magnetic buttons */
+document.querySelectorAll(".magnetic-btn").forEach(btn=>{
+  btn.addEventListener("mousemove",e=>{const r=btn.getBoundingClientRect();btn.style.transform=`translate(${(e.clientX-(r.left+r.width/2))*0.25}px,${(e.clientY-(r.top+r.height/2))*0.25}px) scale(1.04)`;});
+  btn.addEventListener("mouseleave",()=>{btn.style.transform="";});
+});
 
-  const menuOpen = document.getElementById('menuOpen');
-  const menuClose = document.getElementById('menuClose');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  menuOpen.onclick = () => mobileDrawer.classList.add('active');
-  menuClose.onclick = () => mobileDrawer.classList.remove('active');
+/* 3D tilt */
+["heroCard","profileTiltCard","visionTiltCard"].forEach(id=>{
+  const c=document.getElementById(id);
+  if(!c||!window.matchMedia("(hover:hover)").matches)return;
+  const inner=c.querySelector(".tilt-card-inner")||c;
+  c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect();inner.style.transform=`rotateY(${((e.clientX-(r.left+r.width/2))/(r.width/2))*10}deg) rotateX(${-((e.clientY-(r.top+r.height/2))/(r.height/2))*10}deg) scale3d(1.02,1.02,1.02)`;});
+  c.addEventListener("mouseleave",()=>{inner.style.transition="transform 0.6s cubic-bezier(0.22,1,0.36,1)";inner.style.transform="";setTimeout(()=>{inner.style.transition="";},600);});
+});
+
+/* Parallax */
+let ptick=false;
+window.addEventListener("scroll",()=>{if(!ptick){requestAnimationFrame(()=>{window.scrollY;ptick=false;});ptick=true;}},{passive:true});
+
+/* Three.js */
+const container=document.getElementById("threeContainer");
+if(container&&window.THREE){
+  const s=new THREE.Scene(),w=container.clientWidth||360,h=container.clientHeight||280;
+  const cam=new THREE.PerspectiveCamera(75,w/h,0.1,1000);
+  const rend=new THREE.WebGLRenderer({alpha:true,antialias:true});
+  rend.setSize(w,h);rend.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  container.appendChild(rend.domElement);
+  const mesh=new THREE.Mesh(new THREE.TorusKnotGeometry(1,0.35,120,16),new THREE.MeshStandardMaterial({color:0xdc2626,metalness:0.7,roughness:0.2}));
+  s.add(mesh);const pl=new THREE.PointLight(0xff4444,3);pl.position.set(2,2,2);s.add(pl);s.add(new THREE.AmbientLight(0x222222,0.5));
+  cam.position.z=3.5;
+  let fId;(function anim(){fId=requestAnimationFrame(anim);mesh.rotation.x+=0.007;mesh.rotation.y+=0.011;rend.render(s,cam);})();
+  window.addEventListener("resize",()=>{const nw=container.clientWidth,nh=container.clientHeight;rend.setSize(nw,nh);cam.aspect=nw/nh;cam.updateProjectionMatrix();});
+  window.addEventListener("beforeunload",()=>{cancelAnimationFrame(fId);rend.dispose();});
+}
+
+/* WhatsApp funnel */
+document.querySelectorAll('a[href*="wa.me"]').forEach(btn=>{
+  btn.addEventListener("click",function(){
+    const txt=(this.innerText||"").toLowerCase();
+    let msg="Hello Shri Ram Medical, I need assistance.";
+    if(txt.includes("wholesale")||(this.href||"").includes("Wholesale"))msg="Hello, I want wholesale medicine quotation.";
+    else if(txt.includes("order"))msg="Hello, I want to place an order.";
+    this.href=`https://wa.me/916377603244?text=${encodeURIComponent(msg)}`;
+  });
+});
+
+/* SEO schema */
+const sc=document.createElement("script");sc.type="application/ld+json";
+sc.textContent=JSON.stringify({"@context":"https://schema.org","@type":"MedicalBusiness","name":"Shri Ram Medical & General Store","telephone":"+916377603244","address":{"@type":"PostalAddress","streetAddress":"Sirodi, Near Asawa Road","addressLocality":"Sirohi","addressRegion":"Rajasthan","postalCode":"307001","addressCountry":"IN"},"openingHours":"Mo-Su 00:00-23:59"});
+document.head.appendChild(sc);
+
+})();
 </script>
 
 </Layout>
